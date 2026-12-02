@@ -9,9 +9,13 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp
+    hullbuilder.cpp \
+    main.cpp \
+    mainwindow.cpp
 
 HEADERS += \
     databasemanager.h \
+    hullbuilder.h \
     mainwindow.h
 
 FORMS += \
@@ -24,3 +28,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 DISTFILES += \
     .gitignore
+
+ # Подключение OpenMP
+QMAKE_CXXFLAGS += -fopenmp
+QMAKE_LFLAGS += -fopenmp
